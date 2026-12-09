@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b7285"><link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png"><title>Révisions BTS MHR</title>
+<style>
+:root{--bg:#fbf6e9;--ink:#1f2a33;--or:#e8590c;--bl:#0b7285;--card:#fff;--ok:#2f9e44;--ko:#d62828}
+*{box-sizing:border-box}html,body{margin:0;max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:0 14px 20px}
+h1{font-size:1.5rem;margin:16px 0 2px}h2{font-size:1.2rem}h3{font-size:1.05rem;margin:14px 0 6px}
+.sub{color:var(--bl);font-weight:600;margin:0 0 10px}
+.bar{background:#e6dfcc;border-radius:99px;height:14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or);width:0}
+.th{font-weight:700;margin:18px 0 6px;padding-left:8px;border-left:6px solid var(--c)}
+.cc{background:var(--card);border:2px solid var(--c);border-radius:18px;padding:14px;margin:8px 0;cursor:pointer;display:block;width:100%;text-align:left;font:inherit;color:inherit}
+.cc small{color:#5b6670}
+.btn,.nav{border:0;border-radius:14px;padding:12px 14px;font:inherit;font-weight:600;min-height:48px;cursor:pointer}
+.nav{background:var(--bl);color:#fff}.back{margin:10px 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:0;background:var(--bg)}
+.tabs .nav{flex:0 0 auto;background:#d9eef1;color:var(--bl)}.tabs .nav.on{background:var(--bl);color:#fff}
+.box{background:var(--card);border-radius:16px;padding:12px;margin:10px 0;box-shadow:0 1px 4px #0001}
+.f{background:#fff3e8;border:2px dashed var(--or);border-radius:12px;padding:10px;font-weight:600;margin:8px 0;overflow-wrap:anywhere}
+.ret{background:#e3f4f6;border-left:6px solid var(--bl);border-radius:14px;padding:6px 12px}
+.tw{overflow-x:auto;max-width:100%}table{border-collapse:collapse;font-size:.85rem;width:100%}
+th,td{border:1px solid #d8d0bb;padding:5px 7px;text-align:left}th{background:#f3ead2}
+svg{width:100%;height:auto;max-height:190px;display:block}
+.ans{display:block;width:100%;text-align:left;background:#fff;border:2px solid #cfc7b0;border-radius:14px;padding:12px;margin:7px 0;font:inherit;min-height:48px}
+.ans.ok{background:var(--ok);border-color:var(--ok);color:#fff}.ans.ko{background:var(--ko);border-color:var(--ko);color:#fff}
+.ex{background:#fff8e1;border-radius:10px;padding:8px;margin-top:6px;font-size:.95rem}
+.rev{background:var(--or);color:#fff;border:0;border-radius:12px;padding:10px 12px;font:inherit;min-height:44px}
+.card{perspective:600px;background:var(--bl);color:#fff;border-radius:18px;min-height:130px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;margin:10px 0;cursor:pointer;font-weight:600}
+.card.back2{background:var(--or)}
+.score{font-weight:800;color:var(--bl);margin:10px 0}
+footer{margin-top:24px;text-align:center;font-size:.85rem;color:#5b6670}
+details{background:#fff;border-radius:14px;padding:10px;margin:12px 0;font-size:.95rem}
+</style></head><body>
+<div id="app"></div>
+<footer id="ft"></footer>
+<script>
+const CFG={matiere:"Gestion hôtelière",niveau:"BTS MHR",lycee:"[nom du lycée]",ville:"[ville]"};
+const THEMES={pil:{n:"Pilotage de la performance",c:"#0b7285"},rel:{n:"Relations avec les parties prenantes",c:"#9c36b5"}};
+const O="#e8590c",B="#0b7285",S="#f3ead2";
+const bars=(a)=>a.map((v,i)=>`<rect x="${20+i*56}" y="${110-v}" width="42" height="${v}" rx="6" fill="${i%2?B:O}"/>`).join("");
+const CH=[{id:"tdb",th:"pil",t:"Le tableau de bord en hôtellerie-restauration",
+intro:["Un hôtel-restaurant ne se lit pas comme une entreprise classique : on suit des marges par étapes et des indicateurs d'activité propres au métier.","Ces outils servent à comparer les périodes, à fixer des objectifs et à juger la performance de chaque service.","Le tableau de bord réunit donc les marges du tableau de gestion et les ratios d'hébergement et de restauration."],
+secs:[
+{t:"1. Le tableau de gestion : une cascade de marges",
+svg:`<svg viewBox="0 0 300 130">${bars([95,70,38,24,14])}<g font-size="10" fill="#1f2a33" text-anchor="middle"><text x="41" y="124">CA</text><text x="97" y="124">Marge brute</text><text x="153" y="124">MCP</text><text x="209" y="124">RBE</text><text x="265" y="124">Contrib.</text></g></svg>`,
+tbl:{h:["Étape","On retire du résultat précédent"],r:[["Marge brute","Les matières consommées"],["Marge sur coût principal","Le personnel (salaires, charges, intérim)"],["Résultat brut d'exploitation","Les frais généraux"],["Contribution du site","Le coût d'occupation (amortissements, loyers, intérêts)"]]},
+pts:["Chaque marge est aussi exprimée en % du CA HT (CA = 100).","Le personnel est le poste le plus lourd : la marge sur coût principal est très surveillée."],f:"Contribution du site = CA − matières − personnel − frais généraux − coût d'occupation"},
+{t:"2. Les indicateurs de l'hébergement",
+svg:`<svg viewBox="0 0 300 120"><rect x="60" y="8" width="180" height="104" rx="10" fill="${S}" stroke="${B}" stroke-width="3"/>${[0,1,2,3,4].map(c=>[0,1,2].map(r=>`<rect x="${78+c*32}" y="${20+r*28}" width="22" height="18" rx="3" fill="${(c+r)%4==3?"#fff":O}" stroke="${B}"/>`).join("")).join("")}<text x="150" y="116" font-size="10" text-anchor="middle" fill="#1f2a33">orange = chambre louée</text></svg>`,
+tbl:{h:["Indicateur","Calcul"],r:[["Taux d'occupation (TO)","Chambres louées ÷ chambres disponibles"],["Indice de fréquentation","Clients présents ÷ chambres louées"],["Prix moyen","CA chambres ÷ chambres louées"],["RevPAR","TO × prix moyen, ou CA chambres ÷ chambres disponibles"],["Durée moyenne de séjour","Nuitées ÷ arrivées"]]},
+pts:["Le RevPAR combine remplissage et prix : un TO élevé à prix bradés peut décevoir.","GOPPAR et TrevPAR rapportent le résultat d'exploitation, ou les revenus totaux, à la chambre disponible."],f:"RevPAR = TO × Prix moyen = CA chambres ÷ Chambres disponibles"},
+{t:"3. Les indicateurs de la restauration",
+svg:`<svg viewBox="0 0 300 120"><circle cx="150" cy="60" r="46" fill="#fff" stroke="${B}" stroke-width="5"/><circle cx="150" cy="60" r="28" fill="${S}" stroke="${O}" stroke-width="3"/><path d="M80 25v70M72 25v22M88 25v22M80 47v10" stroke="${B}" stroke-width="4" fill="none"/><path d="M222 25c-10 10-10 30 0 40v30" stroke="${B}" stroke-width="4" fill="none"/></svg>`,
+tbl:{h:["Indicateur","Calcul"],r:[["Taux de fréquentation","Couverts servis ÷ capacité"],["Ticket moyen","CA restaurant ÷ couverts servis"],["Taux de captage","Couverts servis aux clients de l'hôtel ÷ clients présents à l'hôtel"],["RevPASH","Recette horaire ÷ couverts disponibles par heure"]]},
+pts:["Le captage mesure la part de la clientèle hébergée qui mange sur place.","RevPASH et ProPASH raisonnent par place et par heure, avec recette ou résultat."],f:"Ticket moyen = CA restaurant ÷ Nombre de couverts servis"}],
+ret:["Marge brute, MCP, RBE et contribution forment une cascade de soustractions.","Les marges se lisent en % du CA HT.","TO, prix moyen et RevPAR se calculent à partir des chambres louées et disponibles.","Le ticket moyen divise le CA restauration par les couverts.","Le taux de captage compare les couverts clients hôtel aux clients présents."],
+cas:{org:"L'hôtel-restaurant « Les Mouettes » (Bretagne, 40 chambres, 30 jours d'ouverture en juin) cherche à évaluer son mois. Les données sont fictives.",
+svg:`<svg viewBox="0 0 300 100"><rect x="20" y="20" width="${63000/300}" height="26" rx="6" fill="${B}"/><rect x="20" y="58" width="${27000/300}" height="26" rx="6" fill="${O}"/><g font-size="11" fill="#1f2a33"><text x="${20+210+6}" y="38">63 000 €</text><text x="${20+90+6}" y="76">27 000 €</text><text x="20" y="14">CA chambres</text><text x="20" y="96">CA restaurant</text></g></svg>`,
+docs:[{t:"Document 1 : activité de juin",h:["Donnée","Valeur"],r:[["Chambres disponibles","1 200"],["Chambres louées","840"],["CA chambres","63 000 €"],["Clients présents","1 260"],["Couverts servis","1 500"],["dont couverts clients de l'hôtel","630"],["CA restaurant","27 000 €"]]},
+{t:"Document 2 : tableau de gestion de juin",h:["Poste","Montant","%"],r:[["CA HT","90 000","100"],["Consommations matières","24 300","27"],["Marge brute","65 700","73"],["Charges de personnel","36 000","40"],["Marge sur coût principal","29 700","33"],["Frais généraux","12 600","14"],["Résultat brut d'exploitation","17 100","19"],["Coût d'occupation","9 000","10"],["Contribution du site","8 100","9"]]}],
+qs:[{q:"Calculez le taux d'occupation et le prix moyen d'une chambre louée.",p:2,c:"TO = 840 ÷ 1 200 = 70 %. Prix moyen = 63 000 ÷ 840 = 75 € par chambre louée."},
+{q:"Calculez le RevPAR par les deux méthodes et vérifiez qu'elles concordent.",p:3,c:"Méthode 1 : 0,70 × 75 = 52,50 €. Méthode 2 : 63 000 ÷ 1 200 = 52,50 €. Les deux résultats sont identiques."},
+{q:"Calculez le ticket moyen et le taux de captage, puis commentez la contribution du site (document 2).",p:4,c:"Ticket moyen = 27 000 ÷ 1 500 = 18 €. Captage = 630 ÷ 1 260 = 50 % : un client hébergé sur deux dîne ou déjeune sur place. La contribution du site atteint 8 100 €, soit 9 % du CA : positive, mais le personnel absorbe 40 % du CA, ce qui laisse peu de marge de manœuvre."}]},
+qcm:[{q:"Comment calcule-t-on le taux d'occupation ?",ok:"Chambres louées ÷ chambres disponibles",ko:["Clients présents ÷ chambres louées","CA chambres ÷ chambres louées","Chambres louées × prix moyen"],p:2,e:"Le TO compare les chambres vendues à celles qui étaient proposables."},
+{q:"Quelle formule donne le RevPAR ?",ok:"CA chambres ÷ chambres disponibles",ko:["CA hôtel ÷ clients logés","CA chambres ÷ chambres louées","Chambres louées ÷ chambres disponibles"],p:0,e:"Le RevPAR rapporte le CA hébergement à toutes les chambres disponibles, vendues ou non."},
+{q:"Le ticket moyen d'un restaurant se calcule :",ok:"CA restaurant ÷ couverts servis",ko:["Couverts servis ÷ capacité","CA restaurant ÷ nombre de jours","Couverts hôtel ÷ clients présents"],p:3,e:"On divise la recette par le nombre de couverts."},
+{q:"Quelle marge obtient-on après déduction des charges de personnel ?",ok:"La marge sur coût principal",ko:["La marge brute","Le résultat brut d'exploitation","La contribution du site"],p:1,e:"Marge brute − personnel = marge sur coût principal."},
+{q:"Un hôtel a 1 000 clients présents, dont 400 déjeunent ou dînent au restaurant de l'hôtel. Son taux de captage est :",ok:"40 %",ko:["25 %","60 %","2,5 %"],p:2,e:"400 ÷ 1 000 = 40 %."},
+{q:"Que retire-t-on du résultat brut d'exploitation pour obtenir la contribution du site ?",ok:"Le coût d'occupation",ko:["Les frais généraux","Les consommations matières","Les charges de personnel"],p:0,e:"Le coût d'occupation regroupe amortissements, loyers, crédit-bail et intérêts."}],
+vf:[{s:"Un TO de 100 % garantit le meilleur RevPAR possible.",v:0,e:"Si les prix sont très bas, le RevPAR peut rester faible."},
+{s:"L'indice de fréquentation s'obtient en divisant les clients présents par les chambres louées.",v:1,e:"Il indique le nombre moyen de clients par chambre louée."},
+{s:"Les charges de personnel se retirent avant le calcul de la marge brute.",v:0,e:"Elles se retirent après la marge brute, pour donner la marge sur coût principal."},
+{s:"Le ticket moyen est égal au CA restaurant divisé par les couverts servis.",v:1,e:"C'est la recette moyenne par couvert."},
+{s:"Le RevPASH rapporte une recette à la place et à l'heure.",v:1,e:"Il mesure l'efficacité d'utilisation des places assises."}],
+fc:[["Marge brute","CA HT diminué des matières consommées."],["Contribution du site","Résultat courant avant impôt du site, après tous les coûts du tableau de gestion."],["Prix moyen","Recette hébergement par chambre réellement louée."],["RevPAR","Recette d'hébergement par chambre disponible ; égal au TO × prix moyen."],["Taux de captage","Part des clients hébergés qui consomment au restaurant de l'hôtel."],["GOPPAR","Résultat brut d'exploitation rapporté à une chambre disponible."]]},{id:"sr",th:"pil",t:"Le seuil de rentabilité",
+intro:["Le résultat d'une entreprise dépend de deux choses : le chiffre d'affaires réalisé et le poids de ses charges.","Pour savoir à partir de quand l'activité devient rentable, on sépare les charges qui bougent avec l'activité de celles qui ne bougent pas.","On calcule alors le chiffre d'affaires d'équilibre, puis on mesure le risque pris : point mort et marge de sécurité."],
+secs:[
+{t:"1. Charges variables et charges fixes",
+svg:`<svg viewBox="0 0 300 120"><path d="M30 10V105H280" stroke="#1f2a33" stroke-width="2" fill="none"/><path d="M30 60H270" stroke="${B}" stroke-width="4"/><path d="M30 100L270 30" stroke="${O}" stroke-width="4"/><g font-size="11" fill="#1f2a33"><text x="200" y="52" fill="${B}">fixes : stables</text><text x="190" y="78" fill="${O}">variables : montent</text><text x="170" y="118">niveau d'activité →</text></g></svg>`,
+tbl:{h:["Type","Réaction à l'activité","Exemples"],r:[["Charges variables","Augmentent ou baissent avec le CA","Matières consommées, extras"],["Charges fixes","Restent stables, quelle que soit l'activité","Loyer, amortissements, salariés permanents"]]},
+pts:["Certaines charges, comme le personnel, sont mixtes : il faut en répartir une part dans chaque catégorie.","Les charges fixes sont dites de structure ; les variables, d'activité."],f:"Charges totales = Charges variables + Charges fixes"},
+{t:"2. Le compte de résultat différentiel",
+svg:`<svg viewBox="0 0 300 110"><rect x="30" y="30" width="84" height="32" fill="${O}"/><rect x="114" y="30" width="117" height="32" fill="${B}"/><rect x="231" y="30" width="39" height="32" fill="#2f9e44"/><g font-size="11" text-anchor="middle" fill="#1f2a33"><text x="72" y="82">CV</text><text x="172" y="82">CF</text><text x="250" y="82">Résultat</text><text x="150" y="20">CA = 100 %</text></g></svg>`,
+tbl:{h:["Ligne","Calcul"],r:[["Marge sur coût variable (MCV)","CA − charges variables"],["Taux de MCV","MCV ÷ CA × 100"],["Résultat","MCV − charges fixes"]]},
+pts:["Ce tableau montre ce que rapporte chaque euro de CA après les charges variables.","Le taux de MCV est la part du CA qui sert à couvrir les charges fixes."],f:"Résultat = MCV − CF = CA − (CV + CF)"},
+{t:"3. Seuil de rentabilité et analyse du risque",
+svg:`<svg viewBox="0 0 300 120"><path d="M30 10V105H280" stroke="#1f2a33" stroke-width="2" fill="none"/><path d="M30 110L270 20" stroke="${O}" stroke-width="4"/><path d="M30 80L270 50" stroke="${B}" stroke-width="4"/><circle cx="150" cy="65" r="6" fill="#2f9e44"/><g font-size="11" fill="#1f2a33"><text x="158" y="92">SR : résultat nul</text><text x="222" y="22" fill="${O}">CA</text><text x="222" y="68" fill="${B}">charges</text></g></svg>`,
+tbl:{h:["Outil","Calcul","Lecture"],r:[["Seuil de rentabilité","CF ÷ taux de MCV","CA qui donne un résultat nul"],["Point mort","SR ÷ CA prévu × mois d'activité","Moment où l'on atteint le seuil"],["Marge de sécurité","CA prévu − SR","Baisse de CA supportable sans perte"]]},
+pts:["Un point mort précoce dans l'année signifie un risque d'exploitation plus faible.","Une marge de sécurité élevée protège contre une baisse d'activité."],f:"SR = Charges fixes ÷ Taux de MCV"}],
+ret:["Les charges variables suivent l'activité, les charges fixes non.","La MCV est le CA moins les charges variables.","Le résultat se calcule par MCV − charges fixes.","Le seuil de rentabilité est égal aux charges fixes divisées par le taux de MCV.","Point mort et marge de sécurité mesurent le risque d'exploitation."],
+cas:{org:"Le restaurant « Le Comptoir du Port » (Normandie, 12 mois d'ouverture) prépare son budget annuel. Les données sont fictives.",
+svg:`<svg viewBox="0 0 300 100"><rect x="20" y="20" width="240" height="26" rx="6" fill="${B}"/><rect x="20" y="58" width="180" height="26" rx="6" fill="${O}"/><g font-size="11" fill="#1f2a33"><text x="20" y="14">CA prévisionnel : 480 000 €</text><text x="20" y="96">Seuil de rentabilité : 360 000 €</text></g></svg>`,
+docs:[{t:"Document 1 : charges prévues sur l'année",h:["Charge","Montant (€)","Nature"],r:[["Achats de matières","132 000","Variable"],["Personnel extra","36 000","Variable"],["Personnel permanent","150 000","Fixe"],["Loyer","54 000","Fixe"],["Dotations aux amortissements","30 000","Fixe"]]},
+{t:"Document 2 : compte de résultat différentiel prévisionnel",h:["Poste","Montant (€)","%"],r:[["CA HT","480 000","100"],["Charges variables","168 000","35"],["Marge sur coût variable","312 000","65"],["Charges fixes","234 000","48,75"],["Résultat","78 000","16,25"]]}],
+qs:[{q:"À l'aide du document 1, calculez le total des charges variables et celui des charges fixes.",p:2,c:"Charges variables = 132 000 + 36 000 = 168 000 €. Charges fixes = 150 000 + 54 000 + 30 000 = 234 000 €."},
+{q:"Calculez la marge sur coût variable, son taux, puis le seuil de rentabilité.",p:3,c:"MCV = 480 000 − 168 000 = 312 000 €. Taux = 312 000 ÷ 480 000 = 65 %. SR = 234 000 ÷ 0,65 = 360 000 €."},
+{q:"Calculez le point mort et la marge de sécurité, puis commentez le risque d'exploitation.",p:4,c:"Point mort = 360 000 ÷ 480 000 × 12 = 9 mois : le seuil est atteint fin septembre. Marge de sécurité = 480 000 − 360 000 = 120 000 €, soit 25 % du CA prévu. Le restaurant peut perdre un quart de son CA sans être en perte, mais il ne dégage de bénéfice que sur les trois derniers mois : le risque reste réel."}]},
+qcm:[{q:"Que représente le seuil de rentabilité ?",ok:"Le CA pour lequel le résultat est nul",ko:["Le CA maximal possible","Le total des charges variables","Le CA qui double le résultat"],p:1,e:"À ce niveau, la MCV couvre exactement les charges fixes."},
+{q:"Laquelle de ces charges est typiquement variable ?",ok:"Les matières consommées",ko:["Le loyer du local","Les dotations aux amortissements","L'assurance du bâtiment"],p:3,e:"Les matières suivent le nombre de repas ou de nuitées vendus."},
+{q:"Quelle formule donne le seuil de rentabilité ?",ok:"Charges fixes ÷ taux de MCV",ko:["Charges variables ÷ taux de MCV","Charges fixes × taux de MCV","MCV ÷ charges fixes"],p:0,e:"Il faut que la MCV, au taux donné, couvre les charges fixes."},
+{q:"Un CA de 200 000 € comporte 80 000 € de charges variables. Quel est le taux de MCV ?",ok:"60 %",ko:["40 %","80 %","2,5 %"],p:2,e:"MCV = 120 000 ; 120 000 ÷ 200 000 = 60 %."},
+{q:"Charges fixes de 90 000 € et taux de MCV de 60 %. Quel est le seuil de rentabilité ?",ok:"150 000 €",ko:["54 000 €","225 000 €","90 000 €"],p:1,e:"90 000 ÷ 0,60 = 150 000 €."},
+{q:"Comment calcule-t-on la marge de sécurité ?",ok:"CA prévisionnel − seuil de rentabilité",ko:["Seuil de rentabilité − CA prévisionnel","CA prévisionnel − charges fixes","MCV − charges fixes"],p:3,e:"Elle mesure l'écart entre le CA attendu et le seuil."}],
+vf:[{s:"Les charges fixes augmentent à chaque hausse du chiffre d'affaires.",v:0,e:"Elles sont indépendantes du niveau d'activité."},
+{s:"Au seuil de rentabilité, le résultat est nul.",v:1,e:"La MCV couvre exactement les charges fixes."},
+{s:"Le résultat est égal à la MCV moins les charges fixes.",v:1,e:"C'est la lecture du compte différentiel."},
+{s:"Plus le point mort est atteint tard dans l'année, plus le risque d'exploitation est faible.",v:0,e:"Un point mort tardif signale au contraire un risque plus élevé."},
+{s:"La marge de sécurité indique la baisse de CA supportable sans perte.",v:1,e:"C'est l'écart entre le CA prévu et le seuil."}],
+fc:[["Charges variables","Charges qui évoluent avec le niveau d'activité."],["Charges fixes","Charges de structure, stables quelle que soit l'activité."],["Marge sur coût variable","CA diminué des charges variables."],["Taux de MCV","Part de chaque euro de CA qui reste après les charges variables."],["Point mort","Moment de l'année où le seuil de rentabilité est atteint."],["Marge de sécurité","CA que l'on peut perdre par rapport au prévu avant de tomber en perte."]]},{id:"ap",th:"rel",t:"Relation stable avec les fournisseurs",
+intro:["Une entreprise doit s'approvisionner sans immobiliser trop de marchandises, ni risquer de manquer de produits.","Elle suit donc ses quantités en stock, calcule quand commander et valorise ce qui entre et sort.","Parallèlement, sa relation avec les fournisseurs évolue : du simple prix bas vers le partenariat et l'achat responsable."],
+secs:[
+{t:"1. Les niveaux de stock",
+svg:`<svg viewBox="0 0 300 120"><rect x="40" y="10" width="60" height="100" rx="8" fill="${S}" stroke="${B}" stroke-width="3"/><path d="M40 15H110M40 55H110M40 85H110" stroke="${O}" stroke-width="3"/><rect x="40" y="55" width="60" height="30" fill="${O}" opacity=".3"/><g font-size="11" fill="#1f2a33"><text x="118" y="19">maximum</text><text x="118" y="59">alerte : commander</text><text x="118" y="73" fill="${O}">zone de sécurité</text><text x="118" y="89">minimum</text></g></svg>`,
+tbl:{h:["Niveau","Rôle"],r:[["Stock minimum","Tenir jusqu'à la prochaine livraison"],["Stock de sécurité","Absorber un retard ou une rupture du fournisseur"],["Stock d'alerte","Seuil qui déclenche la commande"],["Stock maximum","Plafond à ne pas dépasser, pour limiter les coûts"]]},
+pts:["Stocker coûte (locaux, main-d'œuvre) : on évite l'excès.","Une rupture fait perdre des ventes et déçoit les clients : on évite aussi le manque."],f:"Stock d'alerte = Stock minimum + Stock de sécurité"},
+{t:"2. La fiche de stock et la valorisation",
+svg:`<svg viewBox="0 0 300 100"><g fill="${S}" stroke="${B}" stroke-width="3"><rect x="8" y="30" width="58" height="40" rx="8"/><rect x="84" y="30" width="58" height="40" rx="8"/><rect x="160" y="30" width="58" height="40" rx="8"/><rect x="236" y="30" width="58" height="40" rx="8" fill="#fff3e8" stroke="${O}"/></g><g font-size="11" text-anchor="middle" fill="#1f2a33"><text x="37" y="54">S. initial</text><text x="113" y="54">Achats</text><text x="189" y="54">Conso.</text><text x="265" y="54">S. final</text></g><g font-size="20" text-anchor="middle" fill="${O}"><text x="75" y="58">+</text><text x="151" y="58">−</text><text x="227" y="58">=</text></g></svg>`,
+tbl:{h:["Méthode","Principe de valorisation des sorties"],r:[["CUMP","Prix moyen pondéré du stock, recalculé après chaque entrée"],["PEPS","Les marchandises les plus anciennes sortent en premier"]]},
+pts:["Chaque produit a sa fiche, mise à jour à intervalle régulier.","Elle suit les quantités, puis les valeurs une fois la méthode choisie."],f:"Stock final = Stock initial + Achats − Consommations"},
+{t:"3. La relation avec les fournisseurs",
+svg:`<svg viewBox="0 0 300 110"><g fill="${B}"><circle cx="30" cy="55" r="16"/><circle cx="110" cy="55" r="16" fill="${O}"/><circle cx="190" cy="55" r="16"/><circle cx="240" cy="55" r="16" fill="${O}"/></g><path d="M50 55H90M180 55H206" stroke="#1f2a33" stroke-width="3" fill="none"/><path d="M60 40l-14 15 14 15M80 40l14 15-14 15" stroke="#d62828" stroke-width="3" fill="none"/><g font-size="11" fill="#1f2a33"><text x="22" y="95">Prix bas</text><text x="190" y="95">Partenariat</text><text x="195" y="22" fill="#2f9e44">RSE</text></g><circle cx="290" cy="30" r="6" fill="#2f9e44"/></svg>`,
+tbl:{h:["Approche","Idée directrice"],r:[["Traditionnelle","Prix le plus bas et remises (RRRO), parfois un rapport de force"],["Partenariale","Collaborer avec le fournisseur pour améliorer la qualité"],["Responsable (RSE)","Intégrer enjeux sociaux et environnementaux, par exemple selon la norme ISO 20400"]]},
+pts:["La stabilité de la relation sécurise les approvisionnements.","L'achat responsable élargit les critères de choix au-delà du prix."],f:"Relation durable = prix + qualité + responsabilité"}],
+ret:["On calcule les quantités à commander pour éviter coûts excessifs et ruptures.","Le stock d'alerte se déclenche à stock minimum + stock de sécurité.","Le stock final s'obtient par stock initial + achats − consommations.","CUMP et PEPS sont deux façons de valoriser les sorties.","La relation fournisseur évolue vers le partenariat et l'achat responsable."],
+cas:{org:"La biscuiterie « Les Fournées de l'Ouest » (Loire-Atlantique) suit sa farine en sacs de 25 kg. Les données sont fictives.",
+svg:`<svg viewBox="0 0 300 120"><g>${[[100,"S. initial"],[450,"Entrées"],[500,"Sorties"],[50,"S. final"]].map((a,i)=>`<rect x="${25+i*68}" y="${100-a[0]/5.5}" width="46" height="${a[0]/5.5}" rx="5" fill="${i%2?B:O}"/><text x="${48+i*68}" y="114" font-size="10" text-anchor="middle" fill="#1f2a33">${a[1]}</text>`).join("")}</g></svg>`,
+docs:[{t:"Document 1 : niveaux de stock de farine (sacs)",h:["Niveau","Quantité"],r:[["Stock minimum","100"],["Stock de sécurité","40"],["Stock maximum","400"]]},
+{t:"Document 2 : mouvements de juin",h:["Date","Opération","Sacs","Prix unitaire (€)"],r:[["1 juin","Stock initial","100","20,00"],["8 juin","Entrée","300","22,00"],["15 juin","Sortie","250","à valoriser"],["22 juin","Entrée","150","21,00"],["28 juin","Sortie","250","à valoriser"]]}],
+qs:[{q:"Calculez le stock d'alerte. Faut-il commander lorsque le stock tombe à 120 sacs ?",p:2,c:"Stock d'alerte = 100 + 40 = 140 sacs. Avec 120 sacs, le stock est passé sous le seuil : il faut commander."},
+{q:"Calculez la quantité en stock au 30 juin.",p:3,c:"Entrées = 300 + 150 = 450 sacs. Sorties = 250 + 250 = 500 sacs. Stock final = 100 + 450 − 500 = 50 sacs."},
+{q:"Valorisez les deux sorties et le stock final selon la méthode du CUMP après chaque entrée.",p:4,c:"Après l'entrée du 8 juin : (100 × 20 + 300 × 22) ÷ 400 = 21,50 €. Sortie du 15 juin : 250 × 21,50 = 5 375 €, il reste 150 sacs pour 3 225 €. Après l'entrée du 22 juin : (3 225 + 150 × 21) ÷ 300 = 21,25 €. Sortie du 28 juin : 250 × 21,25 = 5 312,50 €. Stock final : 50 × 21,25 = 1 062,50 €. Contrôle : 5 375 + 5 312,50 + 1 062,50 = 11 750 € = 2 000 + 6 600 + 3 150."}]},
+qcm:[{q:"Pourquoi calcule-t-on les quantités à commander ?",ok:"Limiter les coûts de stockage sans tomber en rupture",ko:["Augmenter le stock au maximum","Supprimer les fiches de stock","Obtenir automatiquement des remises"],p:0,e:"Il faut un équilibre entre coût de possession et risque de rupture."},
+{q:"Comment se calcule le stock d'alerte ?",ok:"Stock minimum + stock de sécurité",ko:["Stock maximum − stock minimum","Stock maximum + stock de sécurité","Stock initial + achats"],p:2,e:"Quand le stock atteint ce niveau, on passe commande."},
+{q:"À quoi sert le stock de sécurité ?",ok:"Faire face à un retard de livraison ou à une rupture du fournisseur",ko:["Fixer le prix d'achat","Plafonner les achats","Mesurer les consommations"],p:1,e:"C'est un coussin contre les aléas d'approvisionnement."},
+{q:"Stock initial 50, achats 200, consommations 180 : quel est le stock final ?",ok:"70",ko:["30","430","230"],p:3,e:"50 + 200 − 180 = 70."},
+{q:"Quelle évolution marque la relation avec les fournisseurs ?",ok:"Des partenariats fondés sur la collaboration et la qualité",ko:["Un seul critère : le prix le plus bas","La suppression de tout contrat","Un rapport de force systématique"],p:0,e:"Le prix bas reste utile, mais la collaboration se développe."},
+{q:"Que vise la norme ISO 20400 ?",ok:"Les achats responsables",ko:["La tenue des fiches de stock","Le calcul du stock maximum","La fixation du prix de vente"],p:2,e:"Elle accompagne l'intégration d'enjeux sociaux et environnementaux dans les achats."}],
+vf:[{s:"Le stock minimum est le plafond à ne jamais dépasser.",v:0,e:"Ce plafond est le stock maximum."},
+{s:"Le stock d'alerte déclenche une commande.",v:1,e:"C'est le seuil de réapprovisionnement."},
+{s:"Stock final = stock initial + achats − consommations.",v:1,e:"C'est l'équation de la fiche de stock."},
+{s:"Stocker ne coûte rien à l'entreprise.",v:0,e:"Locaux et main-d'œuvre génèrent un coût de possession."},
+{s:"Un achat responsable prend en compte des enjeux sociaux et environnementaux.",v:1,e:"C'est le principe de la RSE dans les achats."}],
+fc:[["Stock minimum","Quantité qui permet de fonctionner jusqu'à la prochaine livraison."],["Stock maximum","Niveau à ne pas dépasser pour contenir les coûts de stockage."],["Stock de sécurité","Réserve pour absorber retards et ruptures chez le fournisseur."],["Stock d'alerte","Seuil de stock à partir duquel on commande."],["Fiche de stock","Document de suivi : stock initial, entrées, sorties, stock final."],["Achat responsable","Achat intégrant des critères sociaux et environnementaux."]]}];
+const $=s=>document.querySelector(s);let prog={};
+try{prog=JSON.parse(localStorage.getItem("rb_prog")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("rb_prog",JSON.stringify(prog))}catch(e){}};
+const tbl=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(l=>`<tr>${l.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const done=id=>{const p=prog[id]||{};return p.qcm&&p.vf&&p.fc};
+const LV=[{id:"pre",n:"Première"},{id:"ter",n:"Terminale"},{id:"bts",n:"BTS MHR"}];
+const MT={man:{n:"Management",lv:"pre"},hot:{n:"Gestion hôtelière",lv:"bts"}};
+const PLACE={tdb:["bts","hot"],sr:["bts","hot"],ap:["pre","man"]};
+const inL=l=>CH.filter(c=>PLACE[c.id][0]==l),inM=m=>CH.filter(c=>PLACE[c.id][1]==m);
+const pct=a=>a.length?Math.round(100*a.filter(c=>done(c.id)).length/a.length):0;
+const pbar=a=>`<div class="bar"><i style="width:${pct(a)}%"></i></div><small>${a.filter(c=>done(c.id)).length}/${a.length} chapitre(s) validé(s)</small>`;
+function home(){let h=`<h1>Révisions BAC</h1><p class="sub">Choisissez votre niveau</p><details><summary><b>Installer l'appli</b></summary><p><b>Android (Chrome)</b> : menu ⋮ puis « Installer l'application ».<br><b>iPhone (Safari)</b> : bouton Partager puis « Sur l'écran d'accueil ».</p></details>`;
+h+=LV.map(l=>`<button class="cc" data-l="${l.id}" style="--c:#0b7285"><b>${l.n}</b><br>${pbar(inL(l.id))}</button>`).join("");
+$("#app").innerHTML=h;document.querySelectorAll(".cc").forEach(b=>b.onclick=()=>mats(b.dataset.l))}
+function mats(l){const ms=Object.keys(MT).filter(m=>MT[m].lv==l);
+$("#app").innerHTML=`<button class="nav back">← Niveaux</button><h1>${LV.find(x=>x.id==l).n}</h1><p class="sub">Choisissez la matière</p>`+(ms.length?ms.map(m=>`<button class="cc" data-m="${m}" style="--c:${O}"><b>${MT[m].n}</b><br>${pbar(inM(m))}</button>`).join(""):`<div class="box">Aucune matière pour l'instant : bientôt disponible.</div>`);
+$(".back").onclick=home;document.querySelectorAll(".cc").forEach(b=>b.onclick=()=>list(b.dataset.m))}
+function list(m){const a=inM(m);let h=`<button class="nav back">← Matières</button><h1>${MT[m].n}</h1>${pbar(a)}`;
+for(const k in THEMES){const L=a.filter(c=>c.th==k);if(!L.length)continue;const T=THEMES[k];h+=`<div class="th" style="--c:${T.c}">${T.n}</div>`+L.map(c=>`<button class="cc" style="--c:${T.c}" data-id="${c.id}"><b>${c.t}</b><br><small>${done(c.id)?"✅ Validé":"À réviser"}</small></button>`).join("")}
+$("#app").innerHTML=h;$(".back").onclick=()=>mats(MT[m].lv);document.querySelectorAll(".cc").forEach(b=>b.onclick=()=>chap(b.dataset.id,0))}
+const TABS=["Cours","Cas BAC","QCM","Vrai / Faux","Cartes"];
+function chap(id,t){const c=CH.find(x=>x.id==id);
+let h=`<button class="nav back">← Chapitres</button><h2>${c.t}</h2><div class="tabs">${TABS.map((x,i)=>`<button class="nav tab${i==t?" on":""}" data-t="${i}">${x}</button>`).join("")}</div><div id="body"></div>`;
+$("#app").innerHTML=h;$(".back").onclick=()=>list(PLACE[id][1]);
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>chap(id,+b.dataset.t));
+const R=[cours,cas,qcm,vf,cards][t];R(c,$("#body"))}
+function cours(c,el){el.innerHTML=`<div class="box">${c.intro.map(x=>`<p>${x}</p>`).join("")}</div>`+c.secs.map(s=>`<div class="box"><h3>${s.t}</h3>${s.svg}${tbl(s.tbl.h,s.tbl.r)}<ul>${s.pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="f">${s.f}</div></div>`).join("")+`<div class="ret"><h3>À retenir</h3><ul>${c.ret.map(x=>`<li>${x}</li>`).join("")}</ul></div>`}
+function cas(c,el){const k=c.cas;el.innerHTML=`<div class="box"><p>${k.org}</p>${k.svg}</div>`+k.docs.map(d=>`<div class="box"><h3>${d.t}</h3>${tbl(d.h,d.r)}</div>`).join("")+k.qs.map((q,i)=>`<div class="box q"><b>Question ${i+1} (${q.p} points)</b><p>${q.q}</p><button class="rev">Voir la correction</button><div class="ex" hidden>${q.c}</div></div>`).join("");
+el.querySelectorAll(".rev").forEach(b=>b.onclick=()=>{b.closest(".q").querySelector(".ex").hidden=false})}
+function quiz(el,items,key,mk){let sc=0,n=0;
+el.innerHTML=items.map((it,i)=>{const m=mk(it);return `<div class="box q" data-ans="${m.a}"><p><b>${i+1}.</b> ${m.q}</p>${m.o.map((x,j)=>`<button class="ans" data-j="${j}">${x}</button>`).join("")}<div class="ex" hidden>${m.e}</div></div>`}).join("")+`<div class="score">Score : <span id="sc">0</span>/${items.length}</div>`;
+el.addEventListener("click",e=>{const b=e.target.closest(".ans");if(!b)return;const blk=b.closest(".q");if(blk.dataset.done)return;blk.dataset.done=1;
+const bs=blk.querySelectorAll(".ans"),a=+blk.dataset.ans;
+if(+b.dataset.j==a){b.classList.add("ok");sc++}else{b.classList.add("ko");bs[a].classList.add("ok")}
+blk.querySelector(".ex").hidden=false;n++;el.querySelector("#sc").textContent=sc;
+if(n==items.length){(prog[curId]=prog[curId]||{})[key]=1;save()}})}
+let curId="";
+function qcm(c,el){curId=c.id;quiz(el,c.qcm,"qcm",q=>{const o=q.ko.slice();o.splice(q.p,0,q.ok);return{q:q.q,o,a:q.p,e:q.e}})}
+function vf(c,el){curId=c.id;quiz(el,c.vf,"vf",q=>({q:q.s,o:["Vrai","Faux"],a:q.v?0:1,e:q.e}))}
+function cards(c,el){curId=c.id;let seen=new Set();
+el.innerHTML=c.fc.map((f,i)=>`<div class="card" data-i="${i}" data-s="0">${f[0]}</div>`).join("")+`<p>Touchez une carte pour la retourner.</p>`;
+el.querySelectorAll(".card").forEach(d=>d.onclick=()=>{const i=+d.dataset.i,s=d.dataset.s=="1";d.dataset.s=s?"0":"1";d.classList.toggle("back2",!s);d.textContent=s?c.fc[i][0]:c.fc[i][1];seen.add(i);
+if(seen.size==c.fc.length){(prog[c.id]=prog[c.id]||{}).fc=1;save()}})}
+$("#ft").textContent=`Révisions BAC · ${CFG.lycee} · ${CFG.ville}`;home();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
